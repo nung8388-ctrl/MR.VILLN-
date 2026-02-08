@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Propose Day ❤️</title><style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(270deg,#ff0080,#ff8c00,#40e0d0,#ff0080);
+  background-size:600% 600%;
+  animation:bgMove 12s infinite linear;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+  text-align:center;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.container{
+  background:rgba(0,0,0,0.35);
+  padding:35px;
+  border-radius:20px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 40px rgba(255,0,128,0.7);
+}
+
+h1{
+  font-size:38px;
+  text-shadow:0 0 15px #ff0080,0 0 30px #ff4da6;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px #ff0080;}
+  to{ text-shadow:0 0 25px #ff4da6,0 0 50px #ff0080;}
+}
+
+button{
+  margin-top:20px;
+  padding:14px 25px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(45deg,#ff006e,#ffbe0b);
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff006e;
+}
+button:hover{
+  transform:scale(1.05);
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Fireworks */
+.fire{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:yellow;
+  animation:boom 1s ease-out forwards;
+}
+@keyframes boom{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+</style></head><body><!-- Music --><audio autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/Perfect.wav" type="audio/wav">
+</audio><div class="container">
+  <h1>Happy Propose Day ❤️</h1>
+  <h2 id="msg">I Love You 💖</h2>
+  <p>You are my world... Will you stay with me forever? 🌹</p>
+  <button onclick="propose()">Click To Open My Heart 💌</button>
+</div><script>
+function propose(){
+  document.getElementById("msg").innerHTML="💍 Will You Marry Me? 💍";
+  fireworks();
+}
+
+/* Floating Hearts */
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},250);
+
+/* Fireworks effect */
+function fireworks(){
+  for(let i=0;i<80;i++){
+    let fire=document.createElement("div");
+    fire.className="fire";
+    fire.style.left="50%";
+    fire.style.top="50%";
+    fire.style.setProperty('--x',(Math.random()*300-150)+'px');
+    fire.style.setProperty('--y',(Math.random()*300-150)+'px');
+    fire.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(fire);
+    setTimeout(()=>fire.remove(),1000);
+  }
+}
+</script></body>
+</html>
